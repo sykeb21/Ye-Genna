@@ -1,0 +1,38 @@
+# Render Blueprint: Dashboard > New > Blueprint > pick your GitHub repo.
+# FREE plan = the disk is wiped on every deploy/restart, so this is for TESTING.
+# (Trees you create disappear. See README "Deploying for free" for the persistent-database options.)
+services:
+  - type: web
+    name: ye-genna
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: APP_URL
+        sync: false   # paste your https://<name>.onrender.com address after the first deploy
+      - key: CREATOR_NAME
+        value: Biniyam Sintayehu
+      - key: CREATOR_ROLE
+        value: Built in Addis Ababa
+      - key: TELEBIRR_NUMBER
+        sync: false
+      - key: TELEBIRR_ACCOUNT_NAME
+        sync: false
+      - key: BANK_ACCOUNTS
+        sync: false
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: WEB_PUSH_PUBLIC_KEY
+        sync: false
+      - key: WEB_PUSH_PRIVATE_KEY
+        sync: false
+      - key: WEB_PUSH_SUBJECT
+        sync: false

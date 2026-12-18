@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>__OG_TITLE__</title>
+  <meta name="description" content="__OG_DESCRIPTION__" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="__OG_TITLE__" />
+  <meta property="og:description" content="__OG_DESCRIPTION__" />
+  <meta property="og:url" content="__OG_URL__" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#064b35" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ye-Genna" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/three.module.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="tibeb-hairline" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="/" class="wordmark" id="brandHomeLink">
+      <span class="wordmark-serif" data-i18n="brandName">Ye-Genna</span>
+      <span class="wordmark-sub" data-i18n="brandSub">የገና ዛፍ</span>
+    </a>
+
+    <div class="topbar-icons">
+      <button type="button" class="icon-pill" id="openHelpBtn" aria-label="How it works">?</button>
+      <button type="button" class="icon-pill icon-lang" id="langToggle" aria-label="Switch language">EN</button>
+      <button type="button" class="icon-pill" id="muteToggleBtn" aria-label="Toggle sound">🔇</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Home Headline (only shown on /) -->
+    <section id="homeHeader" class="home-header hidden">
+      <h1 class="serif-headline" data-i18n="homeHeadline"></h1>
+      <p class="home-sub" data-i18n="homeSubtitle"></p>
+    </section>
+
+    <!-- Persistent Interactive 3D Viewport -->
+    <section class="stage-section" id="stageSection">
+      <div class="canvas-stage" id="canvasStage"></div>
+      <p class="drag-hint" id="dragHint" data-i18n="dragHint"></p>
+    </section>
+
+    <!-- Home Actions -->
+    <section id="homeActions" class="home-actions hidden">
+      <div class="cta-row-center">
+        <button type="button" class="pill-btn-primary" id="openMakeSheetBtn" data-i18n="makeMyTreeBtn"></button>
+      </div>
+
+      <div class="home-links-stack">
+        <div class="code-pill-bar">
+          <span data-i18n="alreadyHaveTree"></span>
+          <button type="button" class="inline-bold-link" id="openByCodeBtn" data-i18n="openWithCodeLink"></button>
+        </div>
+        <button type="button" class="inline-underline-link hidden" id="copyMyTreeLinkBtn" data-i18n="copyMyTreeLink"></button>
+      </div>
+    </section>
+
+    <!-- Tree View Editorial Details -->
+    <section id="treeDetails" class="tree-details hidden">
+      <h1 class="tree-serif-title" id="treeOwnerTitle"></h1>
+      <p class="tree-made-date" id="treeMadeDate"></p>
+
+      <div class="subtle-divider"></div>
+
+      <p class="tree-gift-counter" id="treeGiftCounter"></p>
+      <p class="tree-open-line" id="treeOpenLine"></p>
+      <p class="tree-note-line hidden" id="treeNoteLine"></p>
+
+      <div class="tree-cta-row">
+        <button type="button" class="pill-btn-primary" id="openGiftSheetBtn">
+          <span aria-hidden="true">🎁</span>
+          <span data-i18n="leaveGiftBtn"></span>
+        </button>
+        <a href="/" class="inline-underline-link big-link" data-i18n="makeYoursLink"></a>
+      </div>
+
+      <div class="tree-secondary-links">
+        <button type="button" class="inline-underline-link" id="copyTreeLinkBtn" data-i18n="shareTreeLink"></button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="inline-underline-link hidden" id="telegramShareLink" data-i18n="shareTelegramLink" aria-hidden="true" tabindex="-1"></a>
+        <button type="button" class="inline-underline-link hidden" id="storyCardBtn" data-i18n="storyCardLink" aria-hidden="true" tabindex="-1"></button>
+        <button type="button" class="inline-underline-link hidden" id="editTreeLookBtn" data-i18n="customizeTreeLink"></button>
+        <button type="button" class="inline-underline-link hidden" id="deleteMyGiftTrigger" data-i18n="deleteMyGiftLink"></button>
+        <button type="button" class="inline-underline-link hidden" id="unlockOwnerTrigger" data-i18n="unlockOwnerLink"></button>
+        <button type="button" class="inline-underline-link hidden" id="giftNotificationsBtn" data-i18n="enableGiftNotifications"></button>
+      </div>
+
+    </section>
+
+    <!-- Not Found View -->
+    <section id="notFoundView" class="not-found hidden">
+      <h2 class="serif-headline" data-i18n="notFoundTitle"></h2>
+      <p class="home-sub" data-i18n="notFoundDesc"></p>
+      <a href="/" class="pill-btn-primary" data-i18n="makeMyTreeBtn"></a>
+    </section>
+
+    <!-- Optional creator support link: available on every app page -->
+    <div class="home-support-footer global-support-footer">
+      <p class="home-support-prompt" data-i18n="homeSupportPrompt"></p>
+      <button type="button" class="home-support-pill" id="openSupportHomeBtn" data-i18n="homeSupportLink"></button>
+    </div>
+  </main>
+
+  <!-- Slide-Up Sheet: Make / Edit Your 3D Tree -->
+  <div class="sheet-backdrop hidden" id="treeSheetBackdrop">
+    <div class="bottom-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" id="treeSheetTitle"></h2>
+          <p class="sheet-sub" data-i18n="sheetMakeSub"></p>
+        </div>
+        <button type="button" class="sheet-close" id="closeTreeSheetBtn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="treeForm" class="sheet-form">
+        <div id="treeCreateIdentityFields" class="stack-gap">
+          <label class="clean-field">
+            <span data-i18n="yourNameLabel"></span>
+            <input type="text" id="treeNameInput" maxlength="40" required data-i18n-placeholder="yourNamePlaceholder" />
+          </label>
+
+          <label class="clean-field">
+            <span data-i18n="customLinkLabel"></span>
+            <div class="slug-row">
+              <span class="slug-prefix">/t/</span>
+              <input type="text" id="treeSlugInput" maxlength="32" pattern="[a-z0-9-]+" data-i18n-placeholder="slugPlaceholder" />
+            </div>
+            <small class="hint-text" id="slugHintText"></small>
+          </label>
+        </div>
+
+        <!-- 3D Glaze Color Swatches -->
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="glazeLabel"></span>
+            <strong class="group-val" id="glazeSelectedLabel"></strong>
+          </div>
+          <div class="swatch-row" id="glazePicker"></div>
+        </div>
+
+        <!-- 3D Topper -->
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="topperLabel"></span>
+            <strong class="group-val" id="topperSelectedLabel"></strong>
+          </div>
+          <div class="chip-row" id="topperPicker"></div>
+        </div>
+
+        <!-- 3D Lights -->
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="lightsLabel"></span>
+            <strong class="group-val" id="lightsSelectedLabel"></strong>
+          </div>
+          <div class="chip-row" id="lightsPicker"></div>
+        </div>
+
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="lightPatternLabel"></span>
+            <strong class="group-val" id="lightPatternSelectedLabel"></strong>
+          </div>
+          <div class="chip-row" id="lightPatternPicker"></div>
+        </div>
+
+        <!-- 3D Ornaments -->
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="ornamentsLabel"></span>
+            <strong class="group-val" id="ornamentsSelectedLabel"></strong>
+          </div>
+          <div class="chip-row" id="ornamentsPicker"></div>
+        </div>
+
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="candyLabel"></span>
+            <strong class="group-val" id="candySelectedLabel"></strong>
+          </div>
+          <div class="chip-row" id="candyPicker"></div>
+        </div>
+
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="snowLabel"></span>
+            <strong class="group-val" id="snowSelectedLabel"></strong>
+          </div>
+          <div class="chip-row" id="snowPicker"></div>
+        </div>
+
+        <!-- Unlock Preset (create only) -->
+        <div id="treeUnlockField" class="customizer-group">
+          <span class="group-label" data-i18n="unlockDateLabel"></span>
+          <div class="chip-row" id="unlockPresetPicker">
+            <button type="button" class="choice-chip active" data-unlock="genna" data-i18n="unlockGenna"></button>
+            <button type="button" class="choice-chip" data-unlock="christmas" data-i18n="unlockChristmas"></button>
+            <button type="button" class="choice-chip" data-unlock="instant" data-i18n="unlockInstant"></button>
+          </div>
+        </div>
+
+        <label class="clean-field">
+          <span data-i18n="greetingLabel"></span>
+          <input type="text" id="treeGreetingInput" maxlength="140" data-i18n-placeholder="greetingPlaceholder" />
+        </label>
+
+        <label class="clean-field" id="treePasscodeField">
+          <span data-i18n="accessCodeLabel"></span>
+          <input type="text" id="treeAccessCodeInput" maxlength="32" data-i18n-placeholder="accessCodePlaceholder" />
+          <small class="hint-text" data-i18n="accessCodeHint"></small>
+        </label>
+
+        <p class="err-banner hidden" id="treeFormError"></p>
+
+        <button type="submit" class="pill-btn-primary pill-btn-full" id="treeFormSubmitBtn"></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Up Sheet: Customize 3D Gift Box & Leave Note -->
+  <div class="sheet-backdrop hidden" id="giftSheetBackdrop">
+    <div class="bottom-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" data-i18n="giftSheetTitle"></h2>
+          <p class="sheet-sub" data-i18n="giftSheetSub"></p>
+        </div>
+        <button type="button" class="sheet-close" id="closeGiftSheetBtn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="giftForm" class="sheet-form">
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="boxShapeLabel"></span>
+            <strong class="group-val" id="boxShapeSelectedLabel"></strong>
+          </div>
+          <div class="chip-row" id="boxShapePicker"></div>
+        </div>
+
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="boxColorLabel"></span>
+            <strong class="group-val" id="boxColorSelectedLabel"></strong>
+          </div>
+          <div class="swatch-row" id="boxColorPicker"></div>
+        </div>
+
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="patternLabel"></span>
+            <strong class="group-val" id="patternSelectedLabel"></strong>
+          </div>
+          <div class="chip-row" id="patternPicker"></div>
+        </div>
+
+        <div class="customizer-group">
+          <div class="group-label-row">
+            <span class="group-label" data-i18n="ribbonLabel"></span>
+            <strong class="group-val" id="ribbonSelectedLabel"></strong>
+          </div>
+          <div class="swatch-row" id="ribbonColorPicker"></div>
+        </div>
+
+        <label class="clean-field">
+          <span data-i18n="senderNameLabel"></span>
+          <input type="text" id="giftSenderInput" maxlength="40" data-i18n-placeholder="senderNamePlaceholder" />
+        </label>
+
+        <label class="clean-field">
+          <span>Santa’s letter</span>
+          <textarea id="giftMessageInput" rows="4" maxlength="400" required data-i18n-placeholder="giftMessagePlaceholder"></textarea>
+        </label>
+        <label class="clean-field">
+          <span>Open this letter on</span>
+          <input type="date" id="giftOpenDateInput" />
+          <small class="hint-text">Choose today for an immediate opening, or a future date to keep it sealed until then.</small>
+        </label>
+
+        <p class="err-banner hidden" id="giftFormError"></p>
+
+        <button type="submit" class="pill-btn-primary pill-btn-full" id="giftSubmitBtn" data-i18n="placeGiftSubmit"></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gift Read / Locked Modal -->
+  <div class="dialog-backdrop hidden" id="giftReadModal">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h3 class="dialog-title" id="giftReadTitle"></h3>
+        <button type="button" class="sheet-close" data-close-dialog="giftReadModal" aria-label="Close">✕</button>
+      </div>
+      <div class="gift-read-box santa-letter" id="giftReadBody"></div>
+      <small class="hint-text" id="giftReadDate"></small>
+      <div class="dialog-actions hidden" id="giftReadOwnerDeleteWrap">
+        <button type="button" class="btn-danger-outline" id="giftReadDeleteBtn" data-i18n="deleteThisGiftBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Access Code Saved Modal (after creating tree) -->
+  <div class="dialog-backdrop hidden" id="codeSavedModal">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h3 class="dialog-title" data-i18n="codeSavedTitle"></h3>
+      </div>
+      <p class="dialog-body" data-i18n="codeSavedDesc"></p>
+      <div class="access-code-box">
+        <strong id="savedCodeValue"></strong>
+        <button type="button" class="copy-mini-btn" id="copySavedCodeBtn" data-i18n="copyBtn"></button>
+      </div>
+      <p class="dialog-body" data-i18n="codeSavedLinkLabel"></p>
+      <div class="access-code-box">
+        <strong id="savedLinkValue" style="font-size:0.86rem;word-break:break-all"></strong>
+        <button type="button" class="copy-mini-btn" id="copySavedLinkBtn" data-i18n="copyBtn"></button>
+      </div>
+      <button type="button" class="pill-btn-primary pill-btn-full" id="continueToTreeBtn" data-i18n="continueToTreeBtn"></button>
+    </div>
+  </div>
+
+  <!-- Open With Access Code Modal -->
+  <div class="dialog-backdrop hidden" id="openCodeModal">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h3 class="dialog-title" data-i18n="openCodeModalTitle"></h3>
+        <button type="button" class="sheet-close" data-close-dialog="openCodeModal" aria-label="Close">✕</button>
+      </div>
+      <p class="dialog-body" data-i18n="openCodeDesc"></p>
+      <form id="openCodeForm" class="stack-gap">
+        <label class="clean-field" id="openCodeSlugField">
+          <span data-i18n="treeSlugInputLabel"></span>
+          <input type="text" id="openCodeSlugInput" required data-i18n-placeholder="treeSlugInputPlaceholder" />
+        </label>
+        <label class="clean-field">
+          <span data-i18n="enterCodeLabel"></span>
+          <input type="text" id="openCodePassInput" required data-i18n-placeholder="enterCodePlaceholder" />
+        </label>
+        <p class="err-banner hidden" id="openCodeError"></p>
+        <button type="submit" class="pill-btn-primary pill-btn-full" data-i18n="openTreeSubmit"></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete My Gift Modal -->
+  <div class="dialog-backdrop hidden" id="deleteMyGiftModal">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h3 class="dialog-title" data-i18n="deleteMyGiftModalTitle"></h3>
+        <button type="button" class="sheet-close" data-close-dialog="deleteMyGiftModal" aria-label="Close">✕</button>
+      </div>
+      <p class="dialog-body" data-i18n="deleteMyGiftDesc"></p>
+      <div class="stack-gap" id="myGiftsList"></div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="dialog-backdrop hidden" id="helpModal">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h3 class="dialog-title" data-i18n="helpTitle"></h3>
+        <button type="button" class="sheet-close" data-close-dialog="helpModal" aria-label="Close">✕</button>
+      </div>
+      <div class="stack-gap">
+        <p class="dialog-body" data-i18n="helpBody1"></p>
+        <p class="dialog-body" data-i18n="helpBody2"></p>
+        <p class="dialog-body" data-i18n="helpBody3"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Creator Support Drawer ("Buy me a Buna" in Birr) -->
+  <div class="dialog-backdrop hidden" id="supportModal">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div class="creator-head">
+          <span class="creator-badge">☕</span>
+          <div>
+            <h3 class="dialog-title" id="supportCreatorName"></h3>
+            <small class="hint-text" id="supportCreatorRole"></small>
+          </div>
+        </div>
+        <button type="button" class="sheet-close" data-close-dialog="supportModal" aria-label="Close">✕</button>
+      </div>
+
+      <p class="dialog-body" id="supportBio"></p>
+      <div class="placeholder-note hidden" id="supportPlaceholderAlert" data-i18n="placeholderConfigNote"></div>
+
+      <div class="pay-tabs">
+        <button type="button" class="pay-tab active" data-paytab="telebirr">Telebirr</button>
+        <button type="button" class="pay-tab" data-paytab="bank" data-i18n="bankTabLabel"></button>
+      </div>
+
+      <div class="stack-gap" id="telebirrPanel"></div>
+      <div class="stack-gap hidden" id="bankPanel"></div>
+
+      <div class="support-links-row" id="supportExtraLinks"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
